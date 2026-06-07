@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latuenfit — Nhận lộ trình giảm cân miễn phí</title>
+<!--
+  LANDING TEST — IPS Test Funnel Protein 7 ngày
+  ⚠️ TPBS: headline "6kg/8 tuần" do anh Hải chốt (rủi ro). CHỈ đặt ở landing, KHÔNG đưa vào creative ads.
+  Tracking: gắn pixel ở chỗ đánh dấu (ViewContent / Lead / Contact).
+  Form: demo client-side. Kết nối thật: trỏ action sang Google Apps Script Web App (xem 02-landing-crm-tracking.md).
+-->
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",Arial,sans-serif;background:#1f4d36;color:#fff;line-height:1.5}
+  .wrap{max-width:1100px;margin:0 auto;padding:48px 24px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;min-height:100vh}
+  .tag{color:#9fe3b0;font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+  h1{font-size:34px;line-height:1.2;margin-bottom:16px}
+  .sub{color:#cfe6d6;margin-bottom:22px;font-size:15px}
+  ul{list-style:none}
+  li{padding:6px 0;color:#e7f3ea}
+  li::before{content:"✓ ";color:#9fe3b0;font-weight:700}
+  .card{background:#fbf8f1;color:#22332a;border-radius:16px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  .ebook{width:96px;height:120px;margin:0 auto 14px;border-radius:8px;background:linear-gradient(135deg,#2f6b46,#9fe3b0);display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;text-align:center;padding:8px}
+  .card .tag2{text-align:center;color:#3a7a52;font-size:12px;font-weight:700;letter-spacing:1px}
+  .card h2{text-align:center;font-size:20px;margin:6px 0}
+  .card .note{text-align:center;font-size:13px;color:#5a6b60;margin-bottom:18px}
+  label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+  input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cdd6cf;border-radius:8px;font-size:14px;font-family:inherit;background:#fff}
+  textarea{min-height:58px;resize:vertical}
+  .opt{font-weight:400;color:#8a978d}
+  .bot{margin:14px 0;padding:10px;border:1px dashed #cdd6cf;border-radius:8px;font-size:12px;color:#5a6b60;display:flex;align-items:center;gap:8px}
+  button{width:100%;margin-top:8px;padding:14px;border:0;border-radius:9px;background:#2f6b46;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+  button:hover{background:#27583a}
+  .fine{font-size:11px;color:#8a978d;text-align:center;margin-top:12px}
+  .tpbs{font-size:11px;color:#cfe6d6;margin-top:28px;border-top:1px solid #3a6b4f;padding-top:12px}
+  .ok{display:none;text-align:center;padding:10px 0}
+  .ok h2{color:#2f6b46}
+  .zalo{display:inline-block;margin-top:12px;background:#0068ff;color:#fff;padding:12px 20px;border-radius:9px;text-decoration:none;font-weight:700}
+  @media(max-width:820px){.wrap{grid-template-columns:1fr;gap:28px;padding:28px 18px}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- CỘT TRÁI: giá trị -->
+  <div>
+    <div class="tag">✿ Quà tặng miễn phí</div>
+    <h1>Thực đơn 7 ngày + Lộ trình ăn uống cho phụ nữ bận</h1>
+    <p class="sub">Đăng ký nhận lộ trình + tips mỗi tuần từ Latuen — phù hợp mẹ sau sinh & người bận rộn.</p>
+    <ul>
+      <li>Thực đơn 7 ngày + lộ trình cụ thể theo tuần</li>
+      <li>Tips ăn sáng đủ chất, no lâu, không lo tăng cân</li>
+      <li>Mã giảm <strong>10%</strong> cho đơn hàng đầu tiên</li>
+      <li>Ưu đãi sớm các sản phẩm mới ra mắt</li>
+    </ul>
+  </div>
+
+  <!-- CỘT PHẢI: form -->
+  <div class="card">
+    <div id="form-view">
+      <div class="ebook">Lộ trình giảm cân</div>
+      <div class="tag2">QUÀ TẶNG MIỄN PHÍ</div>
+      <!-- ⚠️ Headline anh Hải chốt (rủi ro TPBS) — chỉ ở landing, KHÔNG dùng cho ads -->
+      <h2>Lộ trình giảm 6kg trong 8 tuần</h2>
+      <p class="note">Plan cụ thể theo tuần — phù hợp mẹ sau sinh & bận rộn.</p>
+      <form id="leadform" onsubmit="return submitLead(event)">
+        <label>Họ và tên *</label>
+        <input name="ten" required placeholder="VD: Nguyễn Thanh Hương">
+        <label>Số điện thoại *</label>
+        <input name="sdt" required pattern="[0-9]{9,11}" placeholder="VD: 0922 999 555">
+        <label>Email <span class="opt">(không bắt buộc)</span></label>
+        <input name="email" type="email" placeholder="email@gmail.com">
+        <label>Nhu cầu của chị <span class="opt">(không bắt buộc)</span></label>
+        <select name="nhucau">
+          <option value="">-- Chọn --</option>
+          <option>Bận, hay bỏ bữa sáng</option>
+          <option>Muốn gọn dáng</option>
+          <option>Bổ sung đạm</option>
+          <option>Khác</option>
+        </select>
+        <label>Ghi chú <span class="opt">(không bắt buộc)</span></label>
+        <textarea name="ghichu" placeholder="VD: chị đang cho con bú / có bệnh nền..."></textarea>
+        <div class="bot">🛡️ [Chèn Cloudflare Turnstile / reCAPTCHA tại đây — chống bot]</div>
+        <button type="submit">Nhận lộ trình miễn phí</button>
+      </form>
+      <p class="fine">Bằng việc đăng ký, bạn đồng ý nhận thông tin từ Latuen. Bạn có thể hủy bất cứ lúc nào.</p>
+    </div>
+
+    <!-- Thank-you state (hiện sau khi submit) -->
+    <div id="ok-view" class="ok">
+      <div class="ebook">✓</div>
+      <h2>Đăng ký thành công! 🌸</h2>
+      <p class="note">Cảm ơn chị. Bên em sẽ gửi <strong>thực đơn 7 ngày + tư vấn</strong> trong ít phút.<br>Bấm nút dưới vào Zalo nhận quà ngay nhé!</p>
+      <a class="zalo" href="https://zalo.me/0922999555" onclick="trackContact()">💬 Vào Zalo nhận thực đơn</a>
+    </div>
+
+    <p class="tpbs">Thực phẩm bổ sung — không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh. Kết quả tuỳ cơ địa mỗi người.</p>
+  </div>
+</div>
+
+<script>
+  // [TRACKING] ViewContent khi tải trang
+  // if (window.fbq) fbq('track','ViewContent');
+
+  function submitLead(e){
+    e.preventDefault();
+    var f = e.target;
+    // [CRM] Gửi dữ liệu sang Google Apps Script Web App (thay URL thật):
+    // fetch('https://script.google.com/macros/s/XXX/exec', {method:'POST', body:new FormData(f)});
+    // [TRACKING] if (window.fbq) fbq('track','Lead');
+    document.getElementById('form-view').style.display='none';
+    document.getElementById('ok-view').style.display='block';
+    return false;
+  }
+  function trackContact(){
+    // [TRACKING] if (window.fbq) fbq('track','Contact');
+  }
+</script>
+</body>
+</html>

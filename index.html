@@ -70,8 +70,9 @@
         <input name="sdt" required pattern="[0-9]{9,11}" placeholder="VD: 0922 999 555">
         <label>Email <span class="opt">(không bắt buộc)</span></label>
         <input name="email" type="email" placeholder="email@gmail.com">
-        <label>Nhu cầu của chị <span class="opt">(không bắt buộc)</span></label>
-        <select name="nhucau">
+        <div class="opt" style="font-size:12px;margin-top:5px">Điền email để nhận thực đơn 7 ngày và tài liệu hướng dẫn sau này.</div>
+        <label>Nhu cầu của chị *</label>
+        <select name="nhucau" required>
           <option value="">-- Chọn --</option>
           <option>Bận, hay bỏ bữa sáng</option>
           <option>Muốn gọn dáng</option>
